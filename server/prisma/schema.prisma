@@ -40,8 +40,7 @@ model Post {
   author          User       @relation(fields: [authorId], references: [id], onDelete: Restrict)
 
   comments        Comment[]
-  categories      Category[]
-  tags            Tag[]
+  categories      PostCategory[]
   reactions       PostReaction[]
 
   createdAt       DateTime   @default(now())
@@ -70,20 +69,6 @@ model Comment {
   @@index([parentId])
 }
 
-model Category {
-  id    Int    @id @default(autoincrement())
-  name  String @unique
-  slug  String @unique
-  posts Post[]
-}
-
-model Tag {
-  id    Int    @id @default(autoincrement())
-  name  String @unique
-  slug  String @unique
-  posts Post[]
-}
-
 model PostReaction {
   id            Int          @id @default(autoincrement())
   postId        Int
@@ -102,6 +87,38 @@ enum PostStatus {
   Published
   Archived
   Removed
+}
+
+enum PostCategory {
+  Opinion
+  Analysis
+  Technology
+  Culture
+  Society
+  Reviews
+  Personal
+  Religion
+  Health
+  Travel
+  Fitness
+  Sports
+  Books
+  Politics
+  Science
+  Education
+  Philosophy
+  Psychology
+  Cooperate
+  Business
+  Entrepreneurship
+  Leadership
+  Marketing
+  Finance
+  Investing
+  Careers
+  Productivity
+  Management
+  AI
 }
 
 enum ReactionType {

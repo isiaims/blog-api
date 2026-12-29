@@ -2,7 +2,7 @@ import express from "express";
 import "dotenv/config";
 import passport from "passport";
 import authRouter from "./routes/auth.js";
-import { requireAdmin } from "./db/passport.js";
+import userRouter from "./routes/user.js";
 
 const app = express();
 const PORT = process.env.PORT;
@@ -13,9 +13,7 @@ app.use(passport.initialize());
 
 app.use("/auth", authRouter);
 
-app.post("/posts", requireAdmin, async (req, res) => {
-  res.json({ message: "This is an admin only route" });
-});
+app.use(userRouter);
 
 app.listen(PORT, (error) =>
   error ? console.error(error) : console.log(`Port started at ${PORT}`),
