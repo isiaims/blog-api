@@ -1,6 +1,7 @@
 import express from "express";
 import "dotenv/config";
 import passport from "passport";
+import cors from "cors";
 import authRouter from "./routes/auth.js";
 import userRouter from "./routes/user.js";
 import indexRouter from "./routes/index.js";
@@ -16,6 +17,23 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(passport.initialize());
 app.use(cookieParser());
+
+const allowedOrigins = new Set(
+  [process.env.ADMIN_ORIGINS, "http://localhost:5173"].filter(Boolean),
+);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin))
+        return this.callback(null, true);
+
+      return callback(new Error("Origin not allowed by CORS"));
+    },
+    allowedHeaders: ["Content-Type", "Authorization"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  }),
+);
 
 app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
