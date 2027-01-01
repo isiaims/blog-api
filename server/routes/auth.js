@@ -4,10 +4,11 @@ import { prisma } from "../db/prisma.js";
 import { validPassword } from "../db/passwordUtils.js";
 import jwtConfig from "../db/jwtConfig.js";
 import { requireAdmin } from "../db/passport.js";
+import { loginLimiter } from "../middleware/rate-limit.js";
 
 const authRouter = Router();
 
-authRouter.post("/login", async (req, res, next) => {
+authRouter.post("/login", loginLimiter, async (req, res, next) => {
   try {
     const { username, password } = req.body ?? {};
 

@@ -7,6 +7,8 @@ import indexRouter from "./routes/index.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
+
+app.set("trust proxy", 1);
 const PORT = process.env.PORT;
 
 app.use(express.json());

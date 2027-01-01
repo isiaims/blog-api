@@ -305,7 +305,7 @@ export const createComment = [
     }
 
     const parentId = Number(req.params.id);
-    if (!Number.isSafeInteger(postId) || postId < 1) {
+    if (!Number.isSafeInteger(parentId) || parentId < 1) {
       return res.status(400).json({ error: "Invalid post ID" });
     }
     const { username, content } = matchedData(req);
@@ -337,7 +337,7 @@ export const createComment = [
         });
       });
 
-      if (!parent) return res.status(404).json({ error: "Comment not found." });
+      if (!reply) return res.status(404).json({ error: "Comment not found." });
 
       return res.status(201).json(reply);
     } catch (error) {

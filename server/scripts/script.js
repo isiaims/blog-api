@@ -3,7 +3,7 @@ import { prisma } from "../db/prisma.js";
 import { genPassword } from "../db/passwordUtils.js";
 
 async function main() {
-  const username = process.env.ADMIN_UNAME;
+  const username = process.env.ADMIN_USERNAME;
   const password = process.env.ADMIN_PASSWORD;
 
   if (!username || !password) {
