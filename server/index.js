@@ -25,8 +25,7 @@ const allowedOrigins = new Set(
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.has(origin))
-        return this.callback(null, true);
+      if (!origin || allowedOrigins.has(origin)) return callback(null, true);
 
       return callback(new Error("Origin not allowed by CORS"));
     },
